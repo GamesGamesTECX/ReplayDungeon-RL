@@ -1,0 +1,20 @@
+{
+  "_aviso": "PROVISÓRIO: perguntas sugeridas no plano da build. O usuário define as finais. Mudar o 'id' muda a chave gravada no session.json.",
+  "perguntas": [
+    {
+      "id": "faixa_etaria",
+      "texto": "Qual a sua faixa etária?",
+      "opcoes": ["Menos de 18", "18 a 24", "25 a 34", "35 a 44", "45 ou mais"]
+    },
+    {
+      "id": "frequencia_jogo",
+      "texto": "Com que frequência você joga videogame?",
+      "opcoes": ["Nunca ou quase nunca", "Algumas vezes por mês", "Algumas vezes por semana", "Todos os dias"]
+    },
+    {
+      "id": "jogou_antes",
+      "texto": "Você já jogou o ReplayDungeon antes?",
+      "opcoes": ["Não", "Sim"]
+    }
+  ]
+}

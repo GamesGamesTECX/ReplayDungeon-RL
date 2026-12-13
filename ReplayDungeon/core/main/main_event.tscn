@@ -1,0 +1,107 @@
+[gd_scene load_steps=12 format=3 uid="uid://dsd5ddd5t7kvx"]
+
+[ext_resource type="PackedScene" uid="uid://cb3mdlwl6ofcd" path="res://core/main/Main.tscn" id="1_base"]
+[ext_resource type="Script" path="res://core/main/MainEvent.gd" id="2_event"]
+[ext_resource type="Script" path="res://ai/AIController3D.gd" id="3_controller"]
+[ext_resource type="Script" path="res://ai/AgentDriver.gd" id="4_driver"]
+[ext_resource type="Shader" path="res://shaders/Pixel.gdshader" id="4_om5bg"]
+[ext_resource type="Script" path="res://core/event/RunController.gd" id="5_clock"]
+[ext_resource type="Script" path="res://core/event/RunLogger.gd" id="6_logger"]
+[ext_resource type="Script" path="res://ui/event/EventFlow.gd" id="7_flow"]
+[ext_resource type="Theme" uid="uid://bjgkdhwkxldj6" path="res://ui/event/event_theme.tres" id="8_theme"]
+[ext_resource type="Script" path="res://core/event/DeathLogger.gd" id="10_iote2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hiely"]
+resource_local_to_scene = true
+shader = ExtResource("4_om5bg")
+shader_parameter/pixelate = 512.0
+
+[node name="MainEvent" instance=ExtResource("1_base")]
+script = ExtResource("2_event")
+event_sequence = Array[String](["[TRANS]Section_15", "[DELAY]Section_33", "[CHOICE]Section_9", "[BIFUR]Section_61", "[RUSH]Section_23", "[RISK]Section_18", "[TRANS]Section_4", "[DELAY]Section_32", "[CHOICE]Section_41", "[BIFUR]Section_6", "[RUSH]Section_59", "[RISK]Section_46", "[REWARD]Section_8", "[DELAY]Section_55", "[CHOICE]Section_60", "[BIFUR]Section_35", "[RUSH]Section_34", "[RISK]Section_42", "[TRANS]Section_40", "[DELAY]Section_44", "[CHOICE]Section_51", "[BIFUR]Section_27", "[RUSH]Section_24", "[RISK]Section_48", "[TRANS]Section_2", "[DELAY]Section_25", "[CHOICE]Section_50", "[BIFUR]Section_13", "[RUSH]Section_31", "[RISK]Section_11", "[TRANS]Section_36", "[DELAY]Section_7", "[CHOICE]Section_12", "[BIFUR]Section_26", "[RUSH]Section_21", "[RISK]Section_20", "[REWARD]Section_17", "[DELAY]Section_19", "[CHOICE]Section_57", "[BIFUR]Section_29", "[RUSH]Section_30", "[RISK]Section_10", "[TRANS]Section_1", "[DELAY]Section_37", "[DELAY]Section_64", "[BIFUR]Section_28", "[RUSH]Section_52", "[RISK]Section_56", "[TRANS]Section_14", "[DELAY]Section_16", "[DELAY]Section_58", "[BIFUR]Section_5", "[RUSH]Section_43", "[RISK]Section_45", "[REWARD]Section_3", "[RUSH]Section_22", "[RUSH]Section_62", "[RUSH]Section_53", "[RUSH]Section_49"])
+run_seconds = 300
+max_deaths_per_section = 3
+
+[node name="AIController3D" type="Node3D" parent="Player" index="9"]
+script = ExtResource("3_controller")
+use_vision_channels = true
+reset_after = 1000000000
+
+[node name="Sprite2D" parent="CameraOrtogonal" index="0"]
+material = SubResource("ShaderMaterial_hiely")
+
+[node name="CameraFrontal" parent="." index="4"]
+current = false
+
+[node name="Buttons1" parent="ScreensManager/TittleScreen/MarginContainer/VBoxContainer" index="1"]
+visible = false
+
+[node name="Buttons2" parent="ScreensManager/TittleScreen/MarginContainer/VBoxContainer" index="2"]
+visible = false
+
+[node name="EventTitleMenu" type="VBoxContainer" parent="ScreensManager/TittleScreen/MarginContainer/VBoxContainer" index="3"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("8_theme")
+theme_override_constants/separation = 12
+
+[node name="participar" type="Button" parent="ScreensManager/TittleScreen/MarginContainer/VBoxContainer/EventTitleMenu" index="0"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+text = "Participar da pesquisa"
+
+[node name="so_jogar" type="Button" parent="ScreensManager/TittleScreen/MarginContainer/VBoxContainer/EventTitleMenu" index="1"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+text = "Só jogar"
+
+[node name="como_jogar" type="Button" parent="ScreensManager/TittleScreen/MarginContainer/VBoxContainer/EventTitleMenu" index="2"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+focus_mode = 0
+text = "Como jogar"
+
+[node name="configuracoes" type="Button" parent="ScreensManager/TittleScreen/MarginContainer/VBoxContainer/EventTitleMenu" index="3"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "Configurações"
+
+[node name="Colors" parent="ScreensManager/SettingsScreen/MarginContainer/VBoxContainer/Buttons1" index="2"]
+visible = false
+
+[node name="ButtonStyle" parent="ScreensManager/SettingsScreen/MarginContainer/VBoxContainer/Buttons1" index="3"]
+visible = false
+
+[node name="AgentDriver" type="Node" parent="." index="9"]
+script = ExtResource("4_driver")
+
+[node name="RunController" type="Node" parent="." index="10"]
+script = ExtResource("5_clock")
+
+[node name="RunLogger" type="Node" parent="." index="11"]
+script = ExtResource("6_logger")
+build_id = "evento-2026-11-11j"
+
+[node name="EventFlow" type="CanvasLayer" parent="." index="12"]
+process_mode = 3
+layer = 10
+script = ExtResource("7_flow")
+
+[node name="DeathLogger" type="Node" parent="." index="13"]
+script = ExtResource("10_iote2")
+include_free_runs = true
+
+[connection signal="pressed" from="ScreensManager/TittleScreen/MarginContainer/VBoxContainer/EventTitleMenu/participar" to="EventFlow" method="_on_button" binds= ["participar"]]
+[connection signal="pressed" from="ScreensManager/TittleScreen/MarginContainer/VBoxContainer/EventTitleMenu/so_jogar" to="EventFlow" method="_on_button" binds= ["so_jogar"]]
+[connection signal="pressed" from="ScreensManager/TittleScreen/MarginContainer/VBoxContainer/EventTitleMenu/como_jogar" to="EventFlow" method="_on_button" binds= ["como_jogar"]]
+[connection signal="pressed" from="ScreensManager/TittleScreen/MarginContainer/VBoxContainer/EventTitleMenu/configuracoes" to="EventFlow" method="_on_button" binds= ["configuracoes"]]
+
+[editable path="ScreensManager"]
+[editable path="ScreensManager/TittleScreen"]
+[editable path="ScreensManager/SettingsScreen"]

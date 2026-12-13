@@ -1,0 +1,143 @@
+[gd_scene load_steps=20 format=3 uid="uid://cb3mdlwl6ofcd"]
+
+[ext_resource type="Script" path="res://core/main/Main.gd" id="1_rh0y3"]
+[ext_resource type="MeshLibrary" uid="uid://l7rwvq36l45t" path="res://mesh library/MeshLibrary1.tres" id="2_b5eex"]
+[ext_resource type="Script" path="res://environment/grid/maps/GridMapManager.gd" id="3_f3p7h"]
+[ext_resource type="Texture2D" uid="uid://d1x6pepgwuwni" path="res://assets/icon.svg" id="3_gubtd"]
+[ext_resource type="PackedScene" uid="uid://cxf0vsexdgqe8" path="res://ui/ScreensManager.tscn" id="3_wkk06"]
+[ext_resource type="PackedScene" uid="uid://b0trehguqisut" path="res://entities/player/PlayerAI.tscn" id="4_tmfgm"]
+[ext_resource type="Script" path="res://core/camera/CameraFrontal.gd" id="7_4wavc"]
+[ext_resource type="Script" path="res://core/camera/CameraMovement.gd" id="7_sf2yc"]
+[ext_resource type="PackedScene" uid="uid://dc41dh1mtw5nq" path="res://ui/HUD/HUD.tscn" id="8_kb84f"]
+[ext_resource type="Shader" path="res://shaders/Pixel.gdshader" id="8_vd43d"]
+[ext_resource type="AudioStream" uid="uid://cnewwnrb8iqyl" path="res://assets/audio/menu_music.wav" id="11_5p24y"]
+[ext_resource type="AudioStream" uid="uid://cdsax7i63y2tm" path="res://assets/audio/game_music.wav" id="13_iricq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eiktk"]
+
+[sub_resource type="Sky" id="Sky_gjkjq"]
+sky_material = SubResource("ProceduralSkyMaterial_eiktk")
+
+[sub_resource type="Environment" id="Environment_mu2mr"]
+background_mode = 1
+background_color = Color(0.04, 0.035, 0.09, 1)
+sky = SubResource("Sky_gjkjq")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.1
+reflected_light_source = 1
+tonemap_mode = 1
+tonemap_exposure = 0.7
+glow_enabled = true
+glow_normalized = true
+glow_strength = 1.15
+glow_bloom = 1.0
+glow_blend_mode = 4
+fog_light_color = Color(0.04, 0.035, 0.09, 1)
+fog_density = 0.0
+fog_height_density = 1.5
+adjustment_enabled = true
+adjustment_saturation = 2.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_voiddust"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_voiddust"]
+material = SubResource("StandardMaterial3D_voiddust")
+size = Vector2(0.06, 0.06)
+
+[sub_resource type="Gradient" id="Gradient_voiddust"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.75, 0.8, 1, 0, 0.75, 0.8, 1, 0.7, 0.75, 0.8, 1, 0.7, 0.75, 0.8, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yjitu"]
+resource_local_to_scene = true
+shader = ExtResource("8_vd43d")
+shader_parameter/pixelate = 512.0
+
+[node name="Main" type="Node"]
+script = ExtResource("1_rh0y3")
+start_on_title = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_mu2mr")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("2_b5eex")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+cell_scale = 0.5
+script = ExtResource("3_f3p7h")
+curriculum_sections = Array[String](["Base", "[TRANS]Section_1", "[TRANS]Section_2", "[REWARD]Section_3", "[TRANS]Section_4", "[BIFUR]Section_5", "[BIFUR]Section_6", "[DELAY]Section_7", "[REWARD]Section_8", "[CHOICE]Section_9", "[RISK]Section_10", "[RISK]Section_11", "[CHOICE]Section_12", "[BIFUR]Section_13", "[TRANS]Section_14", "[TRANS]Section_15", "[DELAY]Section_16", "[REWARD]Section_17", "[RISK]Section_18", "[DELAY]Section_19", "[RISK]Section_20", "[RUSH]Section_21", "[RUSH]Section_22", "[RUSH]Section_23", "[RUSH]Section_24", "[DELAY]Section_25", "[BIFUR]Section_26", "[BIFUR]Section_27", "[BIFUR]Section_28", "[BIFUR]Section_29", "[RUSH]Section_30", "[RUSH]Section_31", "[DELAY]Section_32", "[DELAY]Section_33", "[RUSH]Section_34", "[BIFUR]Section_35", "[TRANS]Section_36", "[DELAY]Section_37", "[TRANS]Section_40", "[CHOICE]Section_41", "[RISK]Section_42", "[RUSH]Section_43", "[DELAY]Section_44", "[RISK]Section_45", "[RISK]Section_46", "[RISK]Section_48", "[RUSH]Section_49", "[CHOICE]Section_50", "[CHOICE]Section_51", "[RUSH]Section_52", "[RUSH]Section_53", "[DELAY]Section_55", "[RISK]Section_56", "[CHOICE]Section_57", "[DELAY]Section_58", "[RUSH]Section_59", "[CHOICE]Section_60", "[BIFUR]Section_61", "[RUSH]Section_62", "[DELAY]Section_64"])
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Player" parent="." node_paths=PackedStringArray("grid_map", "hud", "world_environment", "camera_ortogonal") instance=ExtResource("4_tmfgm")]
+disable_mode = 0
+grid_map = NodePath("../GridMap")
+hud = NodePath("../HUD")
+world_environment = NodePath("../WorldEnvironment")
+camera_ortogonal = NodePath("../CameraOrtogonal")
+
+[node name="VoidDust" type="CPUParticles3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -3)
+amount = 90
+lifetime = 7.0
+preprocess = 7.0
+mesh = SubResource("QuadMesh_voiddust")
+emission_shape = 3
+emission_box_extents = Vector3(7, 0.5, 9)
+direction = Vector3(0, 1, 0)
+spread = 15.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.5
+scale_amount_min = 0.5
+color_ramp = SubResource("Gradient_voiddust")
+
+[node name="CameraOrtogonal" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866026, 0, -0.866026, 0.5, 22.5, 6.775, 0)
+keep_aspect = 0
+projection = 1
+fov = 37.8493
+size = 6.5
+frustum_offset = Vector2(0, 0.125)
+far = 20.0
+script = ExtResource("7_sf2yc")
+move_speed = 1.5
+
+[node name="Sprite2D" type="Sprite2D" parent="CameraOrtogonal"]
+visible = false
+light_mask = 0
+material = SubResource("ShaderMaterial_yjitu")
+position = Vector2(242.5, 426)
+scale = Vector2(3.78906, 6.76562)
+texture = ExtResource("3_gubtd")
+
+[node name="CameraFrontal" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.927184, 0.374607, 0, -0.374607, 0.927184, 22.5, 1, 1.5)
+keep_aspect = 0
+projection = 1
+current = true
+size = 20.0
+far = 20.0
+script = ExtResource("7_4wavc")
+
+[node name="ScreensManager" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_wkk06")]
+player = NodePath("../Player")
+
+[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("8_kb84f")]
+visible = false
+player = NodePath("../Player")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_5p24y")
+volume_db = -20.0
+
+[node name="GameMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_iricq")
+volume_db = -20.0
+
+[connection signal="game_started" from="ScreensManager" to="Player" method="_on_screens_manager_game_started"]

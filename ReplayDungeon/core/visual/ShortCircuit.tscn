@@ -1,0 +1,146 @@
+[gd_scene load_steps=13 format=3 uid="uid://cwdea3lujyjpt"]
+
+[ext_resource type="Texture2D" uid="uid://ccogp6hksoiue" path="res://assets/vfx/Particles/PNG (Transparent)/spark_01.png" id="1_spark"]
+[ext_resource type="Texture2D" uid="uid://d3ns35hdxup85" path="res://assets/vfx/Particles/PNG (Transparent)/spark_02.png" id="2_spark02"]
+[ext_resource type="Texture2D" uid="uid://by1smyf72k37s" path="res://assets/vfx/Particles/PNG (Transparent)/spark_05.png" id="3_spark05"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark02"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.55, 0.8, 1, 1)
+albedo_texture = ExtResource("2_spark02")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark02"]
+material = SubResource("StandardMaterial3D_spark02")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark05"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.55, 0.8, 1, 1)
+albedo_texture = ExtResource("3_spark05")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark05"]
+material = SubResource("StandardMaterial3D_spark05")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.55, 0.8, 1, 1)
+albedo_texture = ExtResource("1_spark")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_spark"]
+material = SubResource("StandardMaterial3D_spark")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_flicker"]
+resource_name = "flicker"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light:light_energy")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.13, 0.22, 0.3, 0.41, 0.47, 0.55),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [1.4, 0.2, 0.9, 0.0, 1.6, 0.3, 1.1, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_flicker"]
+_data = {
+"flicker": SubResource("Animation_flicker")
+}
+
+[node name="ShortCircuit" type="Node3D"]
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+amount = 10
+lifetime = 0.25
+lifetime_randomness = 0.5
+mesh = SubResource("QuadMesh_spark02")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 1.2
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.3
+color_ramp = SubResource("Gradient_spark")
+
+[node name="Sparks2" type="CPUParticles3D" parent="."]
+amount = 3
+lifetime = 0.25
+lifetime_randomness = 0.5
+mesh = SubResource("QuadMesh_spark05")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 1.2
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.3
+color_ramp = SubResource("Gradient_spark")
+
+[node name="Sparks3" type="CPUParticles3D" parent="."]
+amount = 10
+lifetime = 0.25
+lifetime_randomness = 0.5
+mesh = SubResource("QuadMesh_spark")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 1.2
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.3
+color_ramp = SubResource("Gradient_spark")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(0.45, 0.7, 1, 1)
+light_energy = 1.2
+omni_range = 1.2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_flicker")
+}
+autoplay = "flicker"

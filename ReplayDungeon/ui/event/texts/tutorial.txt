@@ -1,0 +1,34 @@
+# Slides do "Como jogar". Cada slide começa com uma linha "== título | imagem". A imagem é opcional
+# (caminho res://, deixe vazio para não ter). As linhas seguintes são o texto do slide.
+# Linhas que começam com # são ignoradas.
+
+== Seu objetivo | res://ui/event/slides/01_objetivo.png
+Avance o mais fundo que conseguir pela Dungeon.
+
+== Como andar | res://ui/event/slides/02_andar.png
+Setas ou W A S D. No controle, o direcional ou o analogico.
+Cada toque anda um passo de uma casa.
+
+== Moedas e baús | res://ui/event/slides/03_moedas.png
+Ande sobre as moedas para pegá-las.
+O baú abre em dois passos: pare na frente dele e depois ande para frente.
+
+== Habilidade | res://ui/event/slides/04_habilidade.png
+As moedas enchem o círculo no canto da tela. Ele começa vazio.
+Com o círculo cheio, aperte Espaço (no controle, B ou bola): uma onda desliga as armadilhas por perto durante 5 segundos.
+Depois, o círculo fica apagado por 10 segundos e não enche.
+
+== Perigos | res://ui/event/slides/05_perigos.png
+Buracos, plataformas que caem depois que você pisa, espinhos que sobem e descem, serras, braços que giram, morcegos e esqueletos.
+Observe o ritmo antes de passar.
+
+== Teia | res://ui/event/slides/06_teia.png
+Se ficar preso numa teia, aperte as setas na ordem que aparece na tela.
+
+== Não fique parado | res://ui/event/slides/07_parado.png
+Ficar muito tempo sem avançar faz a tela tremer e, no fim, mata.
+Avançar alivia esta pressão.
+
+== Se morrer | res://ui/event/slides/08_morte.png
+Na pesquisa, você recomeça na seção onde morreu e o relógio continua. Com 3 mortes na mesma seção, você passa para a próxima.
+Tente de novo quantas vezes quiser!

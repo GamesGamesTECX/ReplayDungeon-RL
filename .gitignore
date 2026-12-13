@@ -1,0 +1,7 @@
+.godot/
+__pycache__/
+*.pyc
+Godot RL/rl/
+Godot RL/binarios/
+Godot RL/resultados/
+Godot RL/curvas/

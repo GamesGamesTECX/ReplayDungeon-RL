@@ -1,0 +1,111 @@
+[gd_scene load_steps=3 format=3 uid="uid://dg3g1g1g1g1g1"]
+
+[ext_resource type="Script" path="res://ui/TrainingHUD.gd" id="1_2a3b4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_HUD"]
+font_size = 14
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="TrainingHUD" type="CanvasLayer"]
+script = ExtResource("1_2a3b4")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 35
+
+[node name="ColAgente" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="TitleAgente" type="Label" parent="MarginContainer/HBoxContainer/ColAgente"]
+layout_mode = 2
+text = "[ AGENTE ]"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="StateLabel" type="Label" parent="MarginContainer/HBoxContainer/ColAgente"]
+layout_mode = 2
+text = "State: None"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="ActionLabel" type="Label" parent="MarginContainer/HBoxContainer/ColAgente"]
+layout_mode = 2
+text = "Action: None"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="StepsLabel" type="Label" parent="MarginContainer/HBoxContainer/ColAgente"]
+layout_mode = 2
+text = "Steps: 0"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="OverTrapLabel" type="Label" parent="MarginContainer/HBoxContainer/ColAgente"]
+layout_mode = 2
+text = "Steps: 0"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="ColAmbiente" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="TitleAmbiente" type="Label" parent="MarginContainer/HBoxContainer/ColAmbiente"]
+layout_mode = 2
+text = "[ AMBIENTE ]"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="SectionLabel" type="Label" parent="MarginContainer/HBoxContainer/ColAmbiente"]
+layout_mode = 2
+text = "Section: None (0)"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="SectionAheadLabel" type="Label" parent="MarginContainer/HBoxContainer/ColAmbiente"]
+layout_mode = 2
+text = "Section: None (0)"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="ThreatsLabel" type="Label" parent="MarginContainer/HBoxContainer/ColAmbiente"]
+layout_mode = 2
+text = "Threats (5x5): 0"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="ColMetricas" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="TitleMetricas" type="Label" parent="MarginContainer/HBoxContainer/ColMetricas"]
+layout_mode = 2
+text = "[ MÉTRICAS ]"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="DistanceLabel" type="Label" parent="MarginContainer/HBoxContainer/ColMetricas"]
+layout_mode = 2
+text = "Distance: 0"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="TraumaLabel" type="Label" parent="MarginContainer/HBoxContainer/ColMetricas"]
+layout_mode = 2
+text = "Trauma: 0.0"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="RewardLabel" type="Label" parent="MarginContainer/HBoxContainer/ColMetricas"]
+layout_mode = 2
+text = "Reward: 0.0"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="CoinsLabel" type="Label" parent="MarginContainer/HBoxContainer/ColMetricas"]
+layout_mode = 2
+text = "Reward: 0.0"
+label_settings = SubResource("LabelSettings_HUD")
+
+[node name="FPSLabel" type="Label" parent="MarginContainer/HBoxContainer/ColMetricas"]
+layout_mode = 2
+text = "FPS: 0"
+label_settings = SubResource("LabelSettings_HUD")

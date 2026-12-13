@@ -1,0 +1,519 @@
+[gd_scene load_steps=34 format=3 uid="uid://dc41dh1mtw5nq"]
+
+[ext_resource type="Script" path="res://ui/HUD/HUD.gd" id="1_yabjk"]
+[ext_resource type="Texture2D" uid="uid://dx1ilssvhi5cq" path="res://assets/buttons/flat-dark/flatDark13.png" id="2_n7ur6"]
+[ext_resource type="FontFile" uid="uid://bcgiw5u556dk7" path="res://assets/fonts/m6x11.ttf" id="3_jvwyo"]
+[ext_resource type="Texture2D" path="res://assets/Fantasy UI borders/PNG/Default/Border/panel-border-001.png" id="3_o34jf"]
+[ext_resource type="Texture2D" path="res://assets/Icons_Essential/v1.2/Icons/Coin.png" id="4_icrht"]
+[ext_resource type="Shader" path="res://shaders/abilityloader.gdshader" id="5_552t4"]
+[ext_resource type="Texture2D" uid="uid://r1a1v1w111t4" path="res://assets/buttons/flat-dark/flatDark27.png" id="5_y43ed"]
+[ext_resource type="Script" path="res://ui/HUD/PowerPercentage.gd" id="8_g2o5d"]
+[ext_resource type="FontFile" uid="uid://blewj7hsnx66l" path="res://assets/fonts/DungeonFont.ttf" id="20_record_font"]
+[ext_resource type="Script" path="res://ui/HUD/InputPad.gd" id="21_input_pad"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/circle_up.png" id="pad_circle_up"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/circle_up_lit.png" id="pad_circle_up_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/circle_down.png" id="pad_circle_down"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/circle_down_lit.png" id="pad_circle_down_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/circle_left.png" id="pad_circle_left"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/circle_left_lit.png" id="pad_circle_left_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/circle_right.png" id="pad_circle_right"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/circle_right_lit.png" id="pad_circle_right_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/cross_up.png" id="pad_cross_up"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/cross_up_lit.png" id="pad_cross_up_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/cross_down.png" id="pad_cross_down"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/cross_down_lit.png" id="pad_cross_down_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/cross_left.png" id="pad_cross_left"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/cross_left_lit.png" id="pad_cross_left_lit"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/cross_right.png" id="pad_cross_right"]
+[ext_resource type="Texture2D" path="res://assets/ui/input_pad/cross_right_lit.png" id="pad_cross_right_lit"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3flr7"]
+resource_local_to_scene = true
+shader = ExtResource("5_552t4")
+shader_parameter/primary_color = Color(1, 1, 1, 1)
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/unfilled_color = Color(0.443, 0.443, 0.443, 1)
+shader_parameter/value = 0.0
+shader_parameter/smooth_ = 0.005
+shader_parameter/width_in = 0.85
+shader_parameter/width_out = 0.95
+shader_parameter/border_width = 0.03
+
+[sub_resource type="Animation" id="Animation_power_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/Power:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/Power:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -20)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/Power:self_modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.682353, 0.258824, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_power_ready"]
+resource_name = "ready"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/Power:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.07, 1.07), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/Power:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -20), Vector2(-2.8, -22.8), Vector2(0, -20)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MarginContainer/Power:self_modulate")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.45, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 0.682353, 0.258824, 1), Color(1, 0.8, 0.5, 1), Color(1, 0.682353, 0.258824, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_power"]
+_data = {
+"RESET": SubResource("Animation_power_reset"),
+"ready": SubResource("Animation_power_ready")
+}
+
+[sub_resource type="Animation" id="Animation_record_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NewRecord:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NewRecord:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("NewRecord:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_record_show"]
+resource_name = "show"
+length = 1.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NewRecord:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NewRecord:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.18, 0.3),
+"transitions": PackedFloat32Array(0.5, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.25, 1.25), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("NewRecord:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.15, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_record"]
+_data = {
+"RESET": SubResource("Animation_record_reset"),
+"show": SubResource("Animation_record_show")
+}
+
+[node name="HUD" type="CanvasLayer"]
+layer = 0
+follow_viewport_enabled = true
+script = ExtResource("1_yabjk")
+
+[node name="MarginContainerPause" type="MarginContainer" parent="."]
+visible = false
+offset_right = 79.0
+offset_bottom = 89.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Pause" type="TextureButton" parent="MarginContainerPause" groups=["buttons"]]
+self_modulate = Color(1, 0.682353, 0.258824, 1)
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_n7ur6")
+stretch_mode = 4
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainerPause/Pause"]
+modulate = Color(1, 0.682353, 0.258824, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 48.0
+grow_horizontal = 2
+texture = ExtResource("3_o34jf")
+
+[node name="MarginContainerDistance" type="MarginContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.0
+offset_right = 60.0
+offset_bottom = 64.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 72
+
+[node name="Control" type="Control" parent="MarginContainerDistance"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Distance" type="Label" parent="MarginContainerDistance/Control"]
+layout_mode = 2
+offset_right = 32.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("3_jvwyo")
+theme_override_font_sizes/font_size = 32
+text = "	0m"
+
+[node name="HighScore" type="Label" parent="MarginContainerDistance/Control"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = 27.0
+offset_right = 47.0
+offset_bottom = 44.0
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.682353, 0.258824, 1)
+theme_override_fonts/font = ExtResource("3_jvwyo")
+theme_override_font_sizes/font_size = 18
+text = "Best: 0M"
+horizontal_alignment = 3
+
+[node name="MarginContainerCoin" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_bottom = 64.0
+grow_horizontal = 0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 72
+
+[node name="Control" type="Control" parent="MarginContainerCoin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Plus" type="Label" parent="MarginContainerCoin/Control"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -2.0
+offset_right = 4.0
+offset_bottom = 26.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.682353, 0.258824, 1)
+theme_override_fonts/font = ExtResource("3_jvwyo")
+theme_override_font_sizes/font_size = 32
+text = "+"
+justification_flags = 161
+
+[node name="Coins" type="Label" parent="MarginContainerCoin/Control/Plus"]
+layout_mode = 2
+offset_left = 20.0
+offset_top = 1.0
+offset_right = 44.0
+offset_bottom = 29.0
+theme_override_colors/font_color = Color(1, 0.682353, 0.258824, 1)
+theme_override_fonts/font = ExtResource("3_jvwyo")
+theme_override_font_sizes/font_size = 32
+text = "0"
+justification_flags = 161
+
+[node name="Sprite2D" type="Sprite2D" parent="MarginContainerCoin/Control/Plus"]
+position = Vector2(-11, 13)
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("4_icrht")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 130.0
+offset_top = -176.0
+offset_right = 210.0
+offset_bottom = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Power" type="TouchScreenButton" parent="MarginContainer"]
+self_modulate = Color(1, 0.682353, 0.258824, 1)
+position = Vector2(0, -20)
+texture_normal = ExtResource("5_y43ed")
+
+[node name="PowerPercentage" type="ColorRect" parent="MarginContainer/Power"]
+material = SubResource("ShaderMaterial_3flr7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_g2o5d")
+
+[node name="MarginContainerButtons" type="MarginContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -320.0
+offset_right = 240.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ControlButtons" type="Control" parent="MarginContainerButtons" node_paths=PackedStringArray("power_button")]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("21_input_pad")
+power_button = NodePath("../../MarginContainer/Power")
+
+[node name="Circles" type="Node2D" parent="MarginContainerButtons/ControlButtons"]
+
+[node name="Up" type="TouchScreenButton" parent="MarginContainerButtons/ControlButtons/Circles"]
+position = Vector2(129, 16)
+texture_normal = ExtResource("pad_circle_up")
+passby_press = true
+action = "up"
+
+[node name="Lit" type="Sprite2D" parent="MarginContainerButtons/ControlButtons/Circles/Up"]
+visible = false
+position = Vector2(44, 44)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("pad_circle_up_lit")
+
+[node name="Down" type="TouchScreenButton" parent="MarginContainerButtons/ControlButtons/Circles"]
+position = Vector2(129, 204)
+texture_normal = ExtResource("pad_circle_down")
+action = "down"
+
+[node name="Lit" type="Sprite2D" parent="MarginContainerButtons/ControlButtons/Circles/Down"]
+visible = false
+position = Vector2(44, 44)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("pad_circle_down_lit")
+
+[node name="Left" type="TouchScreenButton" parent="MarginContainerButtons/ControlButtons/Circles"]
+position = Vector2(35, 110)
+texture_normal = ExtResource("pad_circle_left")
+action = "left"
+
+[node name="Lit" type="Sprite2D" parent="MarginContainerButtons/ControlButtons/Circles/Left"]
+visible = false
+position = Vector2(44, 44)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("pad_circle_left_lit")
+
+[node name="Right" type="TouchScreenButton" parent="MarginContainerButtons/ControlButtons/Circles"]
+position = Vector2(223, 110)
+texture_normal = ExtResource("pad_circle_right")
+action = "right"
+
+[node name="Lit" type="Sprite2D" parent="MarginContainerButtons/ControlButtons/Circles/Right"]
+visible = false
+position = Vector2(44, 44)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("pad_circle_right_lit")
+
+[node name="Cross" type="Node2D" parent="MarginContainerButtons/ControlButtons"]
+visible = false
+
+[node name="Up" type="TouchScreenButton" parent="MarginContainerButtons/ControlButtons/Cross"]
+position = Vector2(127, 58)
+texture_normal = ExtResource("pad_cross_up")
+passby_press = true
+action = "up"
+
+[node name="Lit" type="Sprite2D" parent="MarginContainerButtons/ControlButtons/Cross/Up"]
+visible = false
+position = Vector2(46, 57)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("pad_cross_up_lit")
+
+[node name="Down" type="TouchScreenButton" parent="MarginContainerButtons/ControlButtons/Cross"]
+position = Vector2(127, 178)
+texture_normal = ExtResource("pad_cross_down")
+action = "down"
+
+[node name="Lit" type="Sprite2D" parent="MarginContainerButtons/ControlButtons/Cross/Down"]
+visible = false
+position = Vector2(46, 56)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("pad_cross_down_lit")
+
+[node name="Left" type="TouchScreenButton" parent="MarginContainerButtons/ControlButtons/Cross"]
+position = Vector2(56, 129)
+texture_normal = ExtResource("pad_cross_left")
+action = "left"
+
+[node name="Lit" type="Sprite2D" parent="MarginContainerButtons/ControlButtons/Cross/Left"]
+visible = false
+position = Vector2(57, 46)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("pad_cross_left_lit")
+
+[node name="Right" type="TouchScreenButton" parent="MarginContainerButtons/ControlButtons/Cross"]
+position = Vector2(176, 129)
+texture_normal = ExtResource("pad_cross_right")
+action = "right"
+
+[node name="Lit" type="Sprite2D" parent="MarginContainerButtons/ControlButtons/Cross/Right"]
+visible = false
+position = Vector2(56, 46)
+scale = Vector2(1.06, 1.06)
+texture = ExtResource("pad_cross_right_lit")
+
+[node name="PowerPulse" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_power")
+}
+
+[node name="NewRecord" type="Label" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 150.0
+offset_right = 200.0
+offset_bottom = 210.0
+grow_horizontal = 2
+pivot_offset = Vector2(200, 30)
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.682353, 0.258824, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("20_record_font")
+theme_override_font_sizes/font_size = 44
+text = "Novo recorde!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RecordPop" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_record")
+}
+
+[connection signal="pressed" from="MarginContainer/Power" to="." method="_on_power_pressed"]

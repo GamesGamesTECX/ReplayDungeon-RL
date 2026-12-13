@@ -1,0 +1,87 @@
+[gd_scene load_steps=13 format=3 uid="uid://d25bvsoyk5awy"]
+
+[ext_resource type="Script" path="res://core/main/MainAgentPlay.gd" id="1_play"]
+[ext_resource type="Script" path="res://core/camera/CameraMovement.gd" id="2_2au7d"]
+[ext_resource type="Texture2D" uid="uid://d1x6pepgwuwni" path="res://assets/icon.svg" id="3_rj318"]
+[ext_resource type="MeshLibrary" uid="uid://l7rwvq36l45t" path="res://mesh library/MeshLibrary1.tres" id="4_otrfb"]
+[ext_resource type="Script" path="res://environment/grid/maps/GridMapManager.gd" id="5_8wrfd"]
+[ext_resource type="PackedScene" uid="uid://b0trehguqisut" path="res://entities/player/PlayerAI.tscn" id="6_vwd71"]
+[ext_resource type="Script" path="res://ai/AIController3D.gd" id="7_mcg86"]
+[ext_resource type="Script" path="res://ai/AgentDriver.gd" id="8_driver"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_kuf4g"]
+
+[sub_resource type="Sky" id="Sky_pujj0"]
+sky_material = SubResource("ProceduralSkyMaterial_kuf4g")
+
+[sub_resource type="Environment" id="Environment_jdln7"]
+background_mode = 1
+sky = SubResource("Sky_pujj0")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.1
+reflected_light_source = 1
+tonemap_mode = 1
+tonemap_exposure = 0.7
+glow_enabled = true
+glow_normalized = true
+glow_strength = 1.15
+glow_bloom = 1.0
+glow_blend_mode = 4
+fog_light_energy = 0.15
+fog_density = 0.025
+fog_height_density = 4.1626
+adjustment_enabled = true
+adjustment_saturation = 2.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lkchh"]
+resource_local_to_scene = true
+
+[node name="MainAgent" type="Node3D"]
+script = ExtResource("1_play")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_jdln7")
+
+[node name="CameraOrtogonal" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866026, 0, -0.866026, 0.5, 22.5, 8.5, 0)
+keep_aspect = 0
+projection = 1
+current = true
+fov = 37.8493
+size = 6.5
+frustum_offset = Vector2(0, 0.125)
+far = 20.0
+script = ExtResource("2_2au7d")
+move_speed = 1.5
+
+[node name="Sprite2D" type="Sprite2D" parent="CameraOrtogonal"]
+visible = false
+light_mask = 0
+material = SubResource("ShaderMaterial_lkchh")
+position = Vector2(242.5, 426)
+scale = Vector2(3.78906, 6.76562)
+texture = ExtResource("3_rj318")
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("4_otrfb")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+cell_scale = 0.5
+script = ExtResource("5_8wrfd")
+curriculum_sections = Array[String](["Base", "[TRANS]Section_1", "[TRANS]Section_2", "[REWARD]Section_3", "[TRANS]Section_4", "[BIFUR]Section_5", "[BIFUR]Section_6", "[DELAY]Section_7", "[REWARD]Section_8", "[CHOICE]Section_9", "[RISK]Section_10", "[RISK]Section_11", "[CHOICE]Section_12", "[BIFUR]Section_13", "[TRANS]Section_14", "[TRANS]Section_15", "[DELAY]Section_16", "[REWARD]Section_17", "[RISK]Section_18", "[DELAY]Section_19", "[RISK]Section_20", "[RUSH]Section_21", "[RUSH]Section_22", "[RUSH]Section_23", "[RUSH]Section_24", "[DELAY]Section_25", "[BIFUR]Section_26", "[BIFUR]Section_27", "[BIFUR]Section_28", "[BIFUR]Section_29", "[RUSH]Section_30", "[RUSH]Section_31", "[DELAY]Section_32", "[DELAY]Section_33", "[RUSH]Section_34", "[BIFUR]Section_35", "[TRANS]Section_36", "[DELAY]Section_37", "[TRANS]Section_40", "[CHOICE]Section_41", "[RISK]Section_42", "[RUSH]Section_43", "[DELAY]Section_44", "[RISK]Section_45", "[RISK]Section_46", "[RISK]Section_48", "[RUSH]Section_49", "[CHOICE]Section_50", "[CHOICE]Section_51", "[RUSH]Section_52", "[RUSH]Section_53", "[DELAY]Section_55", "[RISK]Section_56", "[CHOICE]Section_57", "[DELAY]Section_58", "[RUSH]Section_59", "[CHOICE]Section_60", "[BIFUR]Section_61", "[RUSH]Section_62", "[DELAY]Section_64"])
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Player" parent="." node_paths=PackedStringArray("grid_map", "world_environment", "camera_ortogonal") instance=ExtResource("6_vwd71")]
+disable_mode = 0
+grid_map = NodePath("../GridMap")
+world_environment = NodePath("../WorldEnvironment")
+camera_ortogonal = NodePath("../CameraOrtogonal")
+
+[node name="AIController3D" type="Node3D" parent="Player"]
+script = ExtResource("7_mcg86")
+use_vision_channels = true
+reset_after = 12000
+
+[node name="AgentDriver" type="Node" parent="."]
+script = ExtResource("8_driver")

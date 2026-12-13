@@ -1,0 +1,14 @@
+Você está sendo convidado(a) a participar de uma pesquisa do Trabalho de Conclusão de Curso "Desenvolvimento de agente autônomo baseado em aprendizado por reforço para testagem automatizada de níveis em jogos Endless Runner", de Vinícius Hallmann, sob orientação de Rafael P. Torchelsen, UFPEL.
+
+O que você vai fazer: jogar o ReplayDungeon por 5 minutos, num percurso fixo de seções. Se morrer, você recomeça na seção onde morreu e o relógio continua; depois de 3 mortes na mesma seção, passa para a seguinte.
+
+O que o jogo registra: a sua posição no mapa, as teclas que você aperta, quando e como morre, as moedas e baús que pega, o uso da habilidade e o tempo de jogo. Antes de jogar, você responde 3 perguntas de múltipla escolha (faixa etária e experiência com jogos).
+
+O que NÃO é registrado: nome, contato, imagem, voz ou qualquer dado que identifique você. Cada participação recebe um código aleatório gerado pelo próprio jogo.
+
+Para que serve: comparar como pessoas e um agente de inteligência artificial jogam as mesmas seções. Os dados aparecem no trabalho apenas de forma agregada.
+
+Participar é voluntário. Você pode parar a qualquer momento apertando Esc, sem nenhum prejuízo, e pode jogar o modo livre sem participar da pesquisa. No modo livre o jogo também registra a partida do mesmo jeito, mas sem identificacao do participante.
+
+Dúvidas: vhallmann@inf.ufpel.edu.br
+		   hcversiani@inf.ufpel.edu.br
